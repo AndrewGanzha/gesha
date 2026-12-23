@@ -1,0 +1,73 @@
+# ai-factory project configuration example.
+# Tokens are referenced by environment variable names and are never stored here.
+version: 1
+
+project:
+  name: example-backend
+  type: backend
+  defaultBranch: main
+
+workflow:
+  # `project` uses basic-skills already installed in this repository.
+  # `managed` lets ai-factory materialize a pinned checkout into each worktree.
+  mode: managed
+  source:
+    type: git
+    url: https://github.com/AndrewGanzha/basic-skills.git
+    # Replace with a commit SHA for reproducible runs.
+    ref: main
+  packs:
+    - common
+    - backend
+
+tracker:
+  provider: github
+  project: acme/example
+  tokenEnv: GITHUB_TOKEN
+  labels:
+    ready: ai-ready
+    running: ai-running
+    needsInfo: ai-needs-info
+    review: ai-review
+    done: ai-done
+
+scm:
+  provider: github
+  project: acme/example
+  remote: origin
+  branchPrefix: ai/
+  pr:
+    draft: true
+    autoMerge: false
+
+runtime:
+  provider: opencode
+  model: opencode-go/deepseek-v4.1-flash:high
+  timeoutMinutes: 45
+  roles:
+    review:
+      provider: dsh
+
+mcp:
+  servers:
+    context7:
+      url: https://mcp.context7.com/mcp
+    playwright:
+      command: npx
+      args: ["-y", "@playwright/mcp@latest"]
+    github:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-github"]
+      env:
+        GITHUB_PERSONAL_ACCESS_TOKEN: "{env:GITHUB_TOKEN}"
+
+checks:
+  engineering:
+    - pytest
+    - ruff check .
+  documentation:
+    - mkdocs build --strict
+
+limits:
+  maxAttempts: 3
+  maxParallel: 2

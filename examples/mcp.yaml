@@ -1,0 +1,10 @@
+# Pass this file with: ai-factory init --mcp-config ./mcp.yaml
+servers:
+  context7:
+    url: https://mcp.context7.com/mcp
+  playwright:
+    command: npx
+    args: ["-y", "@playwright/mcp@latest"]
+  filesystem:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "."]

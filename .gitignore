@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.ai-factory/
+.pnpm-store/
+.localappdata/
+.npm-cache/
+.test-tmp-*/
+*.log
