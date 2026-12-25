@@ -9,6 +9,13 @@ export interface RuntimeProviderInfo {
   readonly label: string;
   readonly executable: string;
   readonly versionArgs: ReadonlyArray<string>;
+  readonly capabilities: RuntimeProviderCapabilities;
+}
+
+export interface RuntimeProviderCapabilities {
+  readonly headlessRun: boolean;
+  readonly modelSelection: boolean;
+  readonly mcpInjection: boolean;
 }
 
 export const runtimeProviders: ReadonlyArray<RuntimeProviderInfo> = [
@@ -17,18 +24,33 @@ export const runtimeProviders: ReadonlyArray<RuntimeProviderInfo> = [
     label: "DeepSeek Harness",
     executable: "dsh",
     versionArgs: ["--version"],
+    capabilities: {
+      headlessRun: true,
+      modelSelection: false,
+      mcpInjection: true,
+    },
   },
   {
     id: "opencode",
     label: "OpenCode",
     executable: "opencode",
     versionArgs: ["--version"],
+    capabilities: {
+      headlessRun: true,
+      modelSelection: true,
+      mcpInjection: true,
+    },
   },
   {
     id: "omp",
     label: "oh-my-pi",
     executable: "omp",
     versionArgs: ["--version"],
+    capabilities: {
+      headlessRun: true,
+      modelSelection: true,
+      mcpInjection: true,
+    },
   },
 ];
 
@@ -41,6 +63,61 @@ export const getRuntimeProvider = (
   }
   return provider;
 };
+
+export const RuntimeRole = Schema.Literals(["design", "implement", "review"]);
+export type RuntimeRole = typeof RuntimeRole.Type;
+
+export interface RuntimeMcpServer {
+  readonly command?: string;
+  readonly args?: ReadonlyArray<string>;
+  readonly env?: Readonly<Record<string, string>>;
+  readonly cwd?: string;
+  readonly url?: string;
+  readonly headers?: Readonly<Record<string, string>>;
+  readonly enabled?: boolean;
+}
+
+export interface RuntimeMcpConfig {
+  readonly servers: Readonly<Record<string, RuntimeMcpServer>>;
+}
+
+export interface RuntimeRunRequest {
+  readonly provider: RuntimeProviderId;
+  readonly workspaceDir: string;
+  readonly prompt: string;
+  readonly role?: RuntimeRole;
+  readonly model?: string;
+  readonly agent?: string;
+  readonly timeoutMs?: number;
+  readonly signal?: AbortSignal;
+  readonly mcp?: RuntimeMcpConfig;
+  readonly env?: Readonly<Record<string, string>>;
+}
+
+export interface RuntimeRunResult {
+  readonly provider: RuntimeProviderId;
+  readonly model?: string;
+  readonly agent?: string;
+  readonly executable?: string;
+  readonly exitCode: number;
+  readonly finalMessage: string;
+  readonly stdout?: string;
+  readonly stderr?: string;
+  readonly logPath?: string;
+  readonly durationMs: number;
+  readonly timedOut: boolean;
+  readonly cancelled: boolean;
+  readonly spawnError?: string;
+}
+
+export class AgentRuntime extends Context.Service<
+  AgentRuntime,
+  {
+    readonly run: (
+      request: RuntimeRunRequest,
+    ) => Effect.Effect<RuntimeRunResult>;
+  }
+>()("ai-factory-runtime/AgentRuntime") {}
 
 export interface CommandOutput {
   readonly exitCode: number;

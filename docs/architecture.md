@@ -50,12 +50,17 @@ The CLI and core library. It contains:
 The provider boundary. At present it contains:
 
 - provider metadata for `dsh`, `opencode`, and `omp`;
+- explicit capability flags (headless run, model selection, MCP injection);
 - a `RuntimeCommandRunner` service;
-- `probeRuntime` to detect an executable and its version.
+- `probeRuntime` to detect an executable and its version;
+- the provider-independent `AgentRuntime` service with a `run` request/result
+  contract (workspace, prompt, role, model, agent, timeout, cancellation, MCP
+  config, environment additions).
 
 The runtime package must not know about tasks, trackers, prompts, or
-`basic-skills`. Its next job is to run one stage headlessly and translate the
-neutral MCP configuration for the selected provider.
+`basic-skills`. Its next job is to run one stage headlessly through the
+provider adapters and translate the neutral MCP configuration for the selected
+provider.
 
 ## Effect conventions
 

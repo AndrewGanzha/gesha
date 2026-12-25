@@ -2,8 +2,11 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { Effect, Layer } from "effect";
 import {
+  AgentRuntime,
   RuntimeCommandRunner,
   type CommandOutput,
+  type RuntimeRunRequest,
+  type RuntimeRunResult,
 } from "ai-factory-runtime";
 import type {
   DetectedProject,
@@ -61,6 +64,16 @@ export const staticRunnerLayer = (
         stderr: `unexpected command: ${command} ${args.join(" ")}`,
       },
     ),
+  );
+
+export const fakeRuntimeLayer = (
+  run: (
+    request: RuntimeRunRequest,
+  ) => Effect.Effect<RuntimeRunResult>,
+) =>
+  Layer.succeed(
+    AgentRuntime,
+    AgentRuntime.of({ run }),
   );
 
 export const makeDetected = (

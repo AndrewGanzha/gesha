@@ -52,7 +52,7 @@ Goal: run one stage of an agent headlessly through any configured provider and
 get a machine-readable report back. No task state or git worktrees are needed
 in this milestone.
 
-- [ ] **R1 — Runtime run contract**
+- [x] **R1 — Runtime run contract**
   - Add a provider-independent `AgentRuntime.run` (or `RuntimeRun`) contract to
     `ai-factory-runtime`.
   - Request: workspace directory, prompt/message, role, model, agent,
