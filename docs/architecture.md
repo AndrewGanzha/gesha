@@ -43,6 +43,8 @@ The CLI and core library. It contains:
 - initialization planning and application (`init/planner.ts`);
 - the interactive wizard (`init/wizard.ts`);
 - the doctor (`doctor/doctor.ts`);
+- the structured agent report contract and its fenced-block parser
+  (`report/`);
 - the Effect CLI entry point (`cli.ts`).
 
 ### `ai-factory-runtime`
@@ -119,6 +121,14 @@ selected packs; the runtime stage will materialize the selected packs into a
 worktree without touching the main checkout.
 
 The `common` pack is mandatory. The project type adds `backend` or `frontend`.
+
+## Agent reports
+
+Every stage ends with a fenced `ai-factory` JSON block. The parser takes the
+last top-level block, ignores examples inside block quotes or other fences, and
+requires all five fields: `status`, `summary`, `questions`, `verification`, and
+`findings`. A missing or invalid report is an explicit failure, never a
+successful stage. `status: "needs-info"` requires at least one question.
 
 ## Task documentation flag
 

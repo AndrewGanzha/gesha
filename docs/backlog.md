@@ -64,7 +64,7 @@ in this milestone.
   - Acceptance: public types and a fake runtime test; no dependency on
     `ai-factory` task/tracker types.
 
-- [ ] **R2 — Structured agent report**
+- [x] **R2 — Structured agent report**
   - Define the `ai-factory` report JSON block: `status`
     (`done` / `needs-info` / `blocked`), `summary`, `questions`,
     `verification`, `findings`.

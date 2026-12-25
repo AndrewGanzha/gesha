@@ -9,3 +9,6 @@ export * from "./init/flags";
 export * from "./init/mcp";
 export * from "./init/planner";
 export * from "./init/types";
+export * from "./report/errors";
+export * from "./report/parse";
+export * from "./report/schema";
