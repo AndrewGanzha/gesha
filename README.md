@@ -171,6 +171,9 @@ test/                       # unit and integration tests
 
 ## Next milestones
 
+The detailed, task-by-task list with acceptance criteria is in
+[docs/backlog.md](docs/backlog.md).
+
 1. Headless runtime adapters and MCP translation.
 2. Worktree lifecycle, task state, `implement` → `verify` → `review`.
 3. The task-level `docs` flag and documentation checks.
